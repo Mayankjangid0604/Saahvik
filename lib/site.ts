@@ -14,6 +14,7 @@ export const site = {
   hours: 'Mon–Sat, 10 AM – 8 PM',
   location: 'Sikar, Rajasthan · Working online',
   website: 'www.saahvik.com',
+  googleProfile: 'https://share.google/DJ8VSEz0tFldS6HLd',
   phoneDisplay: '+91 95303 01131',
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919530301131',
 } as const;

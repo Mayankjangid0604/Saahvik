@@ -74,7 +74,7 @@ export default function HomePage() {
       {/* ---------- Trust row ---------- */}
       <section className="sv-trust">
         <div className="container sv-trust__grid">
-          <div><b>Verified on Google</b><span>SAAHVIK Digital Solutions</span></div>
+          <div><b>Verified on Google</b><a className="sv-trust__link" href={site.googleProfile} target="_blank" rel="noopener noreferrer">See our Google profile →</a></div>
           <div><b>Local to Sikar</b><span>Meet in person or work online</span></div>
           <div><b>No advance payment</b><span>Pay only after you approve</span></div>
           <div><b>Talk to the founder</b><span>Direct contact, no call centre</span></div>
@@ -223,6 +223,7 @@ export default function HomePage() {
           <ul className="sv-contact__list">
             <li><small>Phone &amp; WhatsApp</small><a href={tel}>{site.phoneDisplay}</a></li>
             <li><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><small>Google Business Profile</small><a href={site.googleProfile} target="_blank" rel="noopener noreferrer">SAAHVIK Digital Solutions ↗</a></li>
             <li><small>Hours</small><span>{site.hours}</span></li>
             <li><small>Location</small><span>{site.location}</span></li>
           </ul>
