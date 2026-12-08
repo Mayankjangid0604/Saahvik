@@ -26,6 +26,8 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://saahvik.com'),
+  alternates: { canonical: '/' },
   title: {
     default: `${site.name} — ${site.tagline}`,
     template: `%s | ${site.name}`,
