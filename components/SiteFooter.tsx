@@ -23,8 +23,8 @@ export default function SiteFooter() {
               <li><Link href="/#services">Services</Link></li>
               <li><Link href="/#pricing">Pricing</Link></li>
               <li><Link href="/#work">Our Work</Link></li>
-              <li><Link href="/templates">Hostel Website Templates</Link></li>
-              <li><Link href="/coming-soon">Hostel Management Software</Link></li>
+              <li><Link href="/#faq">FAQ</Link></li>
+              <li><Link href="/#contact">Contact</Link></li>
             </ul>
           </div>
           <div>

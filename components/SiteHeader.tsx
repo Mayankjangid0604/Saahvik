@@ -13,7 +13,7 @@ export default function SiteHeader() {
           <Link href="/#services">Services</Link>
           <Link href="/#pricing">Pricing</Link>
           <Link href="/#work">Our Work</Link>
-          <Link href="/templates">Templates</Link>
+          <Link href="/#faq">FAQ</Link>
           <Link href="/#contact" className="site-nav__cta">
             Contact Us
           </Link>

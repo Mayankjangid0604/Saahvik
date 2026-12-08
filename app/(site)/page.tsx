@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import PriceTable from '@/components/home/PriceTable';
 import { site, whatsappLink } from '@/lib/site';
@@ -101,9 +100,6 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <p className="sv-more">
-            Running a hostel or PG? Browse our <Link href="/templates">ready-made hostel website templates</Link>, each with a live demo.
-          </p>
         </div>
       </section>
 
@@ -176,7 +172,7 @@ export default function HomePage() {
           </div>
           <div className="sv-soon">
             <p><b>Coming soon: Saahvik Hostel Management Software.</b> Based on what we built for hostels in Sikar, for any hostel or PG owner.</p>
-            <Link className="sv-btn sv-btn--ghost" href="/coming-soon">Join the waitlist</Link>
+            <a className="sv-btn sv-btn--ghost" href={whatsappLink('Hi Saahvik, please tell me when the hostel software is ready.')} target="_blank" rel="noopener noreferrer">Get notified</a>
           </div>
         </div>
       </section>
