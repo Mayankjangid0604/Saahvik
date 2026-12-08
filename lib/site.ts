@@ -5,12 +5,14 @@
 
 export const site = {
   name: 'Saahvik',
-  tagline: 'Smarter Hostel Management.',
+  tagline: 'Websites, Apps & Software in Sikar',
   description:
-    'Saahvik builds premium websites and custom ERP systems, with Saahvik Hostel Management Software — our flagship SaaS — coming soon. Explore 100 premium hostel website templates across 10 quality tiers.',
+    'Saahvik builds websites, mobile apps, Google Maps listings, booking automation and custom software for businesses in Sikar and beyond. 7-day risk-free trial: see your website before you pay.',
   founder: 'Mayank Jangid',
   founderTitle: 'Founder',
-  email: 'contact@saahvik.com',
+  email: 'saahvik2026@gmail.com',
+  hours: 'Mon–Sat, 10 AM – 8 PM',
+  location: 'Sikar, Rajasthan · Working online',
   website: 'www.saahvik.com',
   phoneDisplay: '+91 95303 01131',
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919530301131',

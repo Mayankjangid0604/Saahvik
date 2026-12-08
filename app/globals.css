@@ -1778,3 +1778,8 @@ h1, h2, h3, h4 {
 .breadcrumb a:hover {
   color: var(--gold);
 }
+
+@media (max-width: 420px) {
+  .site-header__wordmark { font-size: 1.05rem; letter-spacing: 0.2em; }
+  .site-nav__cta { padding: 9px 14px; font-size: 0.75rem; }
+}

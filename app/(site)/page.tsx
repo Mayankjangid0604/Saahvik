@@ -1,387 +1,241 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import BrandDivider from '@/components/BrandDivider';
-import HeroShowcase from '@/components/HeroShowcase';
 import Reveal from '@/components/Reveal';
-import TiltCard from '@/components/TiltCard';
-import WaitlistForm from '@/components/WaitlistForm';
-import { DEMOS } from '@/data/demos';
-import { TEMPLATES, TIERS, starsFor } from '@/data/templates';
-import { formatINR, site, whatsappLink } from '@/lib/site';
+import PriceTable from '@/components/home/PriceTable';
+import { site, whatsappLink } from '@/lib/site';
+import './home.css';
 
-const MARQUEE_ITEMS = [
-  'Website Design',
-  'Custom ERP',
-  'Hostel Management SaaS',
-  '100 Templates',
-  '10 Quality Tiers',
-  'Same-day Replies',
-];
-
-const PROCESS = [
-  ['01', 'Discover', 'A short call to understand your hostel, your users and your goals.'],
-  ['02', 'Design', 'Visual direction you approve before a single line of code is written.'],
-  ['03', 'Build', 'Iterative development with weekly check-ins — no surprises.'],
-  ['04', 'Launch & Support', 'Deployment, training and support that stays after go-live.'],
+const SERVICES = [
+  ['Google Maps listing', 'Set up or fix your Google Business Profile with photos, services, hours and the right category, so people nearby find and call you.', '₹999'],
+  ['Websites', 'Simple, fast websites that work well on phones, with call, WhatsApp and map buttons on every page.', '₹2,999'],
+  ['Booking & WhatsApp automation', 'Online booking, enquiry forms and automatic WhatsApp or email replies, so no customer gets missed.', '₹9,999'],
+  ['Mobile apps', 'Android and iPhone apps for bookings, orders, students or members.', '₹24,999'],
+  ['Custom software & ERP', 'Billing, fees, stock, staff and reports, made for the way your business works.', '₹19,999'],
+  ['Hostel & PG software', 'Rooms, students, fees, reminders and salary in one place. Already used at a hostel in Sikar.', '₹19,999'],
 ] as const;
 
-const WHY = [
-  ['Hospitality-native', 'We only build for the business of stays — hostels, PGs, co-living. The patterns that convert are already in every template.'],
-  ['See before you buy', 'Every one of the 100 templates has a full live demo. Walk through the actual website, not a thumbnail.'],
-  ['One partner, whole stack', 'Website, custom ERP and — soon — hostel management SaaS. One team accountable for all of it.'],
-  ['Transparent pricing', 'Fixed price bands per tier, published up front. The price you see is the price you pay.'],
+const STEPS = [
+  ['Tell us what you need', 'A short call or WhatsApp chat about your business and customers.'],
+  ['We build a preview', 'Within 7 days you get a working preview link, or a free Google listing tune-up.'],
+  ['Check and suggest changes', 'Open it on your phone, show your family or staff, ask for edits.'],
+  ['Approve, then pay', 'Pay a deposit only if you like it. It becomes fully yours after the final payment.'],
 ] as const;
 
-/** The five highest-priced Masterpiece templates, ranked №6–№10. */
-const MASTER_FIVE = TEMPLATES.filter((t) => t.tier === 10)
-  .sort((a, b) => a.price - b.price)
-  .slice(5);
+const FAQS = [
+  ['Do I really pay nothing upfront?', 'Yes. We build a preview first. You pay a deposit only after you have seen it and approved it.'],
+  ['Why is the price a range?', 'A 2-page website and a 10-page website with booking are very different jobs. After a short chat we give you one fixed price, before we start.'],
+  ['Who owns the website?', 'You do. After the final payment, the website and its content are fully yours.'],
+  ['How long does it take?', 'A preview is ready within 7 days. A simple website usually goes live within two weeks of approval. Apps and software take longer, and we give you a timeline first.'],
+  ['Can you meet in person?', 'Yes, if you are in or near Sikar. Otherwise we work over WhatsApp, phone and video call.'],
+  ['Can I make changes later?', 'Yes. We can add a simple admin panel so you can update things yourself, or make changes for you.'],
+] as const;
+
+const tel = `tel:${site.phoneDisplay.replace(/\s/g, '')}`;
 
 export default function HomePage() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="hero">
-        <div className="container hero__grid">
-          <div className="hero__copy">
-            <span className="kicker">Websites · ERP · Hostel Management</span>
-            <h1 className="hero__title">
-              Your hostel deserves a <em>beautiful</em> home online.
+      <section className="sv-hero">
+        <div className="container sv-hero__grid">
+          <div>
+            <span className="sv-kicker">Websites · Apps · Software · Sikar</span>
+            <h1 className="sv-hero__title">
+              Websites and apps for local businesses, <em>built before you pay</em>.
             </h1>
-            <p className="hero__sub">
-              Pick from 100 ready-made hostel websites — every single one has
-              a live demo you can open right now — or have us craft something
-              fully custom. Live in days, loved by guests, built to fill beds.
+            <p className="sv-hero__sub">
+              We make websites, mobile apps and simple business software, and set up
+              your Google Maps listing so nearby customers can find you. Based in Sikar,
+              working with clients across India and abroad.
             </p>
-            <div className="hero__actions">
-              <Link href="/templates" className="btn btn--gold">
-                Explore 100 Templates
-              </Link>
-              <a
-                href={whatsappLink('Hi Saahvik! I saw your website and would love to discuss a website for my hostel.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--outline-navy"
-              >
+            <div className="sv-actions">
+              <a className="sv-btn sv-btn--primary" href={whatsappLink('Hi Saahvik, I want to try the 7-day free trial.')} target="_blank" rel="noopener noreferrer">
                 Chat on WhatsApp
               </a>
+              <a className="sv-btn sv-btn--ghost" href={tel}>
+                Call {site.phoneDisplay.replace('+91 ', '')}
+              </a>
             </div>
-            <div className="hero__trust">
-              <span>Live demo for every template</span>
-              <span>From {formatINR(TIERS[0].priceMin)}</span>
-              <span>Same-day reply</span>
+            <div className="sv-trial">
+              <b>7-day risk-free trial</b>
+              <span>We build a working preview first. If you don&apos;t like it, you pay nothing.</span>
             </div>
           </div>
-          <HeroShowcase />
+          <figure className="sv-shot">
+            <div className="sv-shot__bar">
+              <i /><i /><i />
+              <span>sunrisehostels.org</span>
+            </div>
+            <Image src="/work/sunrise-hostels.jpg" width={1120} height={630} alt="Homepage of the Sunrise Hostels website, built by Saahvik" priority />
+            <figcaption>Recent work: Sunrise Hostels, Sikar</figcaption>
+          </figure>
         </div>
-        <div className="hero__scroll" aria-hidden="true" />
       </section>
 
-      {/* ---------- Marquee ---------- */}
-      <div className="site-marquee" aria-hidden="true">
-        <div className="site-marquee__track">
-          {[0, 1].map((rep) => (
-            <span key={rep}>
-              {MARQUEE_ITEMS.map((item) => (
-                <span key={item}>
-                  {item} <span style={{ letterSpacing: 0 }}>✦</span>
-                </span>
-              ))}
-            </span>
-          ))}
+      {/* ---------- Trust row ---------- */}
+      <section className="sv-trust">
+        <div className="container sv-trust__grid">
+          <div><b>Verified on Google</b><span>SAAHVIK Digital Solutions</span></div>
+          <div><b>Local to Sikar</b><span>Meet in person or work online</span></div>
+          <div><b>No advance payment</b><span>Pay only after you approve</span></div>
+          <div><b>Talk to the founder</b><span>Direct contact, no call centre</span></div>
         </div>
-      </div>
+      </section>
 
       {/* ---------- Services ---------- */}
-      <section className="section section--ivory" id="services">
+      <section className="section" id="services">
         <div className="container">
-          <Reveal>
-            <div className="center">
-              <span className="kicker">What we build</span>
-              <h2 className="heading-lg">Two crafts, one standard.</h2>
-              <BrandDivider color="var(--gold-deep)" width={260} />
-            </div>
-          </Reveal>
-          <div className="pillars">
-            <Reveal>
-              <article className="pillar" style={{ height: '100%' }}>
-                <div className="pillar__icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                    <rect x="2" y="4" width="20" height="14" rx="2" />
-                    <path d="M2 8h20M6 21h12" />
-                  </svg>
-                </div>
-                <h3 className="heading-md">Website Design &amp; Development</h3>
-                <p>
-                  Fast, elegant, conversion-focused websites — from a one-page
-                  launch to a flagship digital experience for your hostel or
-                  co-living brand.
-                </p>
-                <ul>
-                  <li>100 ready templates across 10 quality tiers</li>
-                  <li>Fully custom builds when a template isn&apos;t enough</li>
-                  <li>SEO, performance and mobile-first by default</li>
-                </ul>
-              </article>
-            </Reveal>
-            <Reveal delay={120}>
-              <article className="pillar" style={{ height: '100%' }}>
-                <div className="pillar__icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                    <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
-                    <path d="M10 7h4M7 10v4M17 10v4M10 17h4" />
-                  </svg>
-                </div>
-                <h3 className="heading-md">Custom ERP Development</h3>
-                <p>
-                  Purpose-built ERP systems that fit how your business actually
-                  runs — admissions, billing, inventory, staff and reporting in
-                  one place.
-                </p>
-                <ul>
-                  <li>Workflows designed around your operations</li>
-                  <li>Role-based access, audit trails and reports</li>
-                  <li>Integrates with the tools you already use</li>
-                </ul>
-              </article>
-            </Reveal>
+          <div className="sv-head">
+            <span className="sv-kicker">What we do</span>
+            <h2 className="sv-h2">Small jobs or big ones</h2>
+            <p className="sv-lede">Many clients start with a Google listing or a simple website and grow from there.</p>
           </div>
-
-          {/* Process strip */}
-          <Reveal>
-            <div className="center" style={{ marginTop: 90 }}>
-              <span className="kicker">How we work</span>
-              <h2 className="heading-lg">From first call to go-live.</h2>
-            </div>
-          </Reveal>
-          <div className="process">
-            {PROCESS.map(([num, title, body], i) => (
-              <Reveal key={num} delay={i * 90}>
-                <div className="process__step" style={{ height: '100%' }}>
-                  <div className="process__num">{num}</div>
+          <div className="sv-grid3">
+            {SERVICES.map(([title, text, from], i) => (
+              <Reveal key={title} delay={i * 60}>
+                <article className="sv-card">
                   <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
+                  <p>{text}</p>
+                  <p className="sv-card__from">Starts from {from}</p>
+                </article>
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ---------- Coming Soon: SaaS ---------- */}
-      <section className="section section--dark coming-soon texture-dark">
-        <div className="container">
-          <div className="coming-soon__grid">
-            <Reveal>
-              <div>
-                <span className="coming-soon__badge">Coming Soon</span>
-                <span className="kicker" style={{ display: 'block' }}>
-                  Our flagship product
-                </span>
-                <h2 className="heading-lg">Saahvik Hostel Management Software</h2>
-                <p className="lede" style={{ marginTop: 14 }}>
-                  Everything a modern hostel needs to run — bookings, beds,
-                  billing, mess, staff and insights — in one beautifully simple
-                  platform. {site.tagline}
-                </p>
-                <div className="coming-soon__features">
-                  <div className="coming-soon__feature">
-                    <strong>Beds &amp; Occupancy</strong>
-                    Live room and bed availability at a glance.
-                  </div>
-                  <div className="coming-soon__feature">
-                    <strong>Billing &amp; Dues</strong>
-                    Automated rent cycles, receipts and reminders.
-                  </div>
-                  <div className="coming-soon__feature">
-                    <strong>Residents &amp; Staff</strong>
-                    Onboarding, records and role-based access.
-                  </div>
-                  <div className="coming-soon__feature">
-                    <strong>Reports &amp; Insights</strong>
-                    Know your occupancy and revenue in real time.
-                  </div>
-                </div>
-                <WaitlistForm />
-              </div>
-            </Reveal>
-            <Reveal delay={150}>
-              <div className="dash-mock" aria-hidden="true">
-                <div className="dash-mock__bar">
-                  <span /><span /><span />
-                </div>
-                <div className="dash-mock__stats">
-                  <div className="dash-mock__stat">
-                    <b>94%</b>
-                    <small>Occupancy</small>
-                  </div>
-                  <div className="dash-mock__stat">
-                    <b>212</b>
-                    <small>Residents</small>
-                  </div>
-                  <div className="dash-mock__stat">
-                    <b>₹4.2L</b>
-                    <small>This month</small>
-                  </div>
-                </div>
-                <div className="dash-mock__rows">
-                  <div className="dash-mock__row" />
-                  <div className="dash-mock__row" />
-                  <div className="dash-mock__row" />
-                  <div className="dash-mock__row" />
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Stats band */}
-          <div className="stats-band">
-            {[
-              ['100', 'Templates, all with live demos'],
-              ['10', 'Quality tiers'],
-              [formatINR(TIERS[0].priceMin), 'Starting price'],
-              ['2', 'Crafts under one roof'],
-            ].map(([num, label], i) => (
-              <Reveal key={label} delay={i * 80}>
-                <div className="stats-band__item">
-                  <b>{num}</b>
-                  <span>{label}</span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Marketplace teaser ---------- */}
-      <section className="section section--ivory">
-        <div className="container">
-          <Reveal>
-            <div className="center">
-              <span className="kicker">Template marketplace</span>
-              <h2 className="heading-lg">100 templates. 10 tiers. One for every ambition.</h2>
-              <BrandDivider color="var(--gold-deep)" width={260} />
-              <p className="lede" style={{ margin: '10px auto 0' }}>
-                From a {formatINR(TIERS[0].priceMin)} launch page to a{' '}
-                {formatINR(TIERS[9].priceMax)} masterpiece — every template is a
-                complete hostel website you can open and walk through right now.
-              </p>
-            </div>
-          </Reveal>
-          <div className="tier-grid" style={{ marginTop: 44 }}>
-            {[TIERS[0], TIERS[4], TIERS[9]].map((tier, i) => (
-              <Reveal key={tier.tier} delay={i * 100}>
-                <Link
-                  href={`/tiers/${tier.tier}`}
-                  className={`tier-card${tier.tier === 10 ? ' tier-card--masterpiece' : ''}`}
-                  style={{ height: '100%' }}
-                >
-                  <span className="tier-card__num">{tier.tier}</span>
-                  <div className="tier-card__stars">{starsFor(tier.tier)}</div>
-                  <h3>{tier.name}</h3>
-                  <div className="tier-card__price">
-                    {formatINR(tier.priceMin)} – {formatINR(tier.priceMax)}
-                  </div>
-                  <p className="tier-card__tagline">{tier.tagline}</p>
-                  <div className="tier-card__meta">
-                    <span>10 templates</span>
-                    <span>View tier →</span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal>
-            <div className="center mt-lg">
-              <Link href="/templates" className="btn btn--outline-navy">
-                Explore all 10 tiers
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- The Masterpiece Five ---------- */}
-      <section className="section section--dark texture-dark">
-        <div className="container">
-          <Reveal>
-            <div className="center">
-              <div className="gold-medallion" aria-hidden="true">
-                <span>S</span>
-              </div>
-              <span className="kicker">The Masterpiece Five</span>
-              <h2 className="heading-lg">Our five finest, in a league of their own.</h2>
-              <BrandDivider width={260} />
-              <p className="lede" style={{ margin: '10px auto 0' }}>
-                The last five templates of the ★★★★★★★★★★ Masterpiece tier —
-                each with a signature experience you won&apos;t find anywhere
-                else in the catalog. Open a demo and see.
-              </p>
-            </div>
-          </Reveal>
-          <div className="master-five">
-            {MASTER_FIVE.map((t, i) => (
-              <Reveal key={t.id} delay={i * 90}>
-                <TiltCard className="master-card" max={6}>
-                  <div className="master-card__in">
-                    <div className="master-card__rank">№ {String(i + 6).padStart(2, '0')} / 10</div>
-                    <h3>{t.name}</h3>
-                    <p className="master-card__tagline">{DEMOS[t.id]?.tagline}</p>
-                    <div className="master-card__meta">
-                      {t.category} · {t.features[0]}
-                    </div>
-                    <div className="master-card__price">{formatINR(t.price)}</div>
-                    <div className="master-card__actions">
-                      <Link href={`/demo/${t.id}`} className="btn btn--gold btn--small">
-                        Open Live Demo
-                      </Link>
-                      <Link href="/tiers/10" className="btn btn--outline btn--small">
-                        Tier 10
-                      </Link>
-                    </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Why Saahvik ---------- */}
-      <section className="section section--ivory">
-        <div className="container">
-          <Reveal>
-            <div className="center">
-              <span className="kicker">Why Saahvik</span>
-              <h2 className="heading-lg">Chosen for the details.</h2>
-              <BrandDivider color="var(--gold-deep)" width={260} />
-            </div>
-          </Reveal>
-          <div className="why-grid">
-            {WHY.map(([title, body], i) => (
-              <Reveal key={title} delay={i * 90}>
-                <div className="why-item" style={{ height: '100%' }}>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- CTA band ---------- */}
-      <section className="cta-band">
-        <div className="container">
-          <h2>Have something custom in mind?</h2>
-          <p style={{ maxWidth: '54ch', margin: '0 auto', opacity: 0.85 }}>
-            Tell us about your website or ERP project and we&apos;ll get back to
-            you the same day.
+          <p className="sv-more">
+            Running a hostel or PG? Browse our <Link href="/templates">ready-made hostel website templates</Link>, each with a live demo.
           </p>
-          <Link href="/custom" className="btn">
-            Start the Conversation
-          </Link>
         </div>
       </section>
+
+      {/* ---------- Pricing ---------- */}
+      <section className="section sv-tint" id="pricing">
+        <div className="container">
+          <div className="sv-head">
+            <span className="sv-kicker">Pricing</span>
+            <h2 className="sv-h2">Rough price estimates</h2>
+            <p className="sv-lede">These are ranges, not fixed prices. Your exact price depends on pages and features, and we tell you the final amount before any work starts.</p>
+          </div>
+          <PriceTable />
+          <p className="sv-note-small">Domain and hosting are charged at actual cost. No hidden charges.</p>
+        </div>
+      </section>
+
+      {/* ---------- Trial ---------- */}
+      <section className="section" id="trial">
+        <div className="container">
+          <div className="sv-head">
+            <span className="sv-kicker">7-day free trial</span>
+            <h2 className="sv-h2">See your website before you pay for it</h2>
+          </div>
+          <ol className="sv-steps">
+            {STEPS.map(([title, text], i) => (
+              <li key={title}>
+                <span className="sv-steps__n">{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="sv-promise"><b>Not happy with the preview?</b> Just tell us. You owe nothing.</p>
+        </div>
+      </section>
+
+      {/* ---------- Work ---------- */}
+      <section className="section sv-tint" id="work">
+        <div className="container">
+          <div className="sv-head">
+            <span className="sv-kicker">Our work</span>
+            <h2 className="sv-h2">Built for businesses in Sikar</h2>
+            <p className="sv-lede">Two hostels we have worked with: one public website and one management system for the office.</p>
+          </div>
+          <div className="sv-work">
+            <article className="sv-case">
+              <Image src="/work/sunrise-hostels.jpg" width={1120} height={630} alt="Sunrise Hostels website homepage" />
+              <div className="sv-case__body">
+                <span className="sv-case__kind">Website</span>
+                <h3>Sunrise Hostels, Nawalgarh Road</h3>
+                <p>A boys and girls hostel for NEET and JEE students. Their website shows the hostel wings, rooms, mess, photo galleries and location, and takes room enquiries on WhatsApp.</p>
+                <a href="https://sunrisehostels.org/" target="_blank" rel="noopener noreferrer">Visit sunrisehostels.org →</a>
+              </div>
+            </article>
+            <article className="sv-case">
+              <div className="sv-case__body">
+                <span className="sv-case__kind">Custom software</span>
+                <h3>Madhuvan Hostels</h3>
+                <p>A hostel management application for the office, replacing registers and spreadsheets.</p>
+                <ul className="sv-ticks">
+                  <li>Student records and room allocation</li>
+                  <li>Fee collection with reminders</li>
+                  <li>Fines, ledger and reports</li>
+                  <li>Staff salary and receipts</li>
+                  <li>Printable invoices</li>
+                  <li>More than one branch</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div className="sv-soon">
+            <p><b>Coming soon: Saahvik Hostel Management Software.</b> Based on what we built for hostels in Sikar, for any hostel or PG owner.</p>
+            <Link className="sv-btn sv-btn--ghost" href="/coming-soon">Join the waitlist</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- About ---------- */}
+      <section className="section" id="about">
+        <div className="container sv-about">
+          <div className="sv-avatar" aria-hidden="true">MJ</div>
+          <div>
+            <span className="sv-kicker">About</span>
+            <h2 className="sv-h2">A small team you can talk to</h2>
+            <p>Saahvik is run by {site.founder} from Sikar, Rajasthan. We work online, so there is no big office and no extra cost passed on to you. You deal with the person building your project, from the first call to after launch.</p>
+            <p>We started with hostels in Sikar and now build for shops, clinics, coaching centres and other local businesses, as well as clients outside India.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section className="section sv-tint" id="faq">
+        <div className="container sv-narrow">
+          <div className="sv-head">
+            <span className="sv-kicker">FAQ</span>
+            <h2 className="sv-h2">Questions people ask</h2>
+          </div>
+          {FAQS.map(([q, a]) => (
+            <details key={q} className="sv-faq">
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Contact ---------- */}
+      <section className="section sv-contact pat-sparkle" id="contact">
+        <div className="container sv-contact__grid">
+          <div>
+            <span className="sv-kicker">Contact</span>
+            <h2 className="sv-h2">Get in touch</h2>
+            <p className="sv-lede">WhatsApp is usually the fastest. We reply in Hindi or English.</p>
+            <div className="sv-actions">
+              <a className="sv-btn sv-btn--accent" href={whatsappLink('Hi Saahvik, I want to know more about your services.')} target="_blank" rel="noopener noreferrer">
+                Chat on WhatsApp
+              </a>
+              <a className="sv-btn sv-btn--ghost" href={tel}>Call now</a>
+            </div>
+          </div>
+          <ul className="sv-contact__list">
+            <li><small>Phone &amp; WhatsApp</small><a href={tel}>{site.phoneDisplay}</a></li>
+            <li><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><small>Hours</small><span>{site.hours}</span></li>
+            <li><small>Location</small><span>{site.location}</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <a className="sv-wa" href={whatsappLink('Hi Saahvik!')} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" /></svg>
+      </a>
     </>
   );
 }

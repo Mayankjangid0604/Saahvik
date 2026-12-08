@@ -12,17 +12,19 @@ export default function SiteFooter() {
         <div className="site-footer__grid" style={{ marginTop: 36 }}>
           <div>
             <p style={{ opacity: 0.75, fontSize: '0.94rem', maxWidth: '36ch' }}>
-              Websites, custom ERP systems, and the upcoming Saahvik Hostel
-              Management Software — built for the business of hospitality.
+              Websites, mobile apps, Google Maps listings and custom software
+              for local businesses. Based in Sikar, Rajasthan. Working online
+              with clients across India and abroad.
             </p>
           </div>
           <div>
             <h4>Explore</h4>
             <ul>
-              <li><Link href="/templates">Template Marketplace</Link></li>
-              <li><Link href="/custom">Custom Websites &amp; ERP</Link></li>
-              <li><Link href="/coming-soon">Hostel Management SaaS</Link></li>
-              <li><Link href="/tiers/10">Masterpiece Collection</Link></li>
+              <li><Link href="/#services">Services</Link></li>
+              <li><Link href="/#pricing">Pricing</Link></li>
+              <li><Link href="/#work">Our Work</Link></li>
+              <li><Link href="/templates">Hostel Website Templates</Link></li>
+              <li><Link href="/coming-soon">Hostel Management Software</Link></li>
             </ul>
           </div>
           <div>
@@ -37,6 +39,8 @@ export default function SiteFooter() {
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
+              <li>{site.hours}</li>
+              <li>{site.location}</li>
               <li>
                 <a href={whatsappLink('Hi Saahvik! I would like to know more about your services.')} target="_blank" rel="noopener noreferrer">
                   Chat on WhatsApp ↗
@@ -46,8 +50,8 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="site-footer__bottom">
-          <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
-          <span>Websites · ERP · Hostel Management</span>
+          <span>© {new Date().getFullYear()} SAAHVIK Digital Solutions · Sikar, Rajasthan</span>
+          <span>Websites · Apps · Software</span>
         </div>
       </div>
     </footer>

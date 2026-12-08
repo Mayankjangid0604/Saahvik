@@ -11,10 +11,11 @@ export default function SiteHeader() {
         </Link>
         <nav className="site-nav" aria-label="Primary">
           <Link href="/#services">Services</Link>
+          <Link href="/#pricing">Pricing</Link>
+          <Link href="/#work">Our Work</Link>
           <Link href="/templates">Templates</Link>
-          <Link href="/coming-soon">Coming Soon</Link>
-          <Link href="/custom" className="site-nav__cta">
-            Start a Project
+          <Link href="/#contact" className="site-nav__cta">
+            Contact Us
           </Link>
         </nav>
       </div>

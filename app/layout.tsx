@@ -32,10 +32,11 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
+    'website design Sikar',
+    'Google Business Profile setup',
+    'mobile app development',
     'hostel management software',
-    'hostel website templates',
     'custom ERP development',
-    'website design',
     'Saahvik',
   ],
   openGraph: {
