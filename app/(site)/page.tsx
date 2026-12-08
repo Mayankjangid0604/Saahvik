@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import PriceTable from '@/components/home/PriceTable';
 import { site, whatsappLink } from '@/lib/site';
@@ -151,6 +152,7 @@ export default function HomePage() {
                 <span className="sv-case__kind">Website</span>
                 <h3>Sunrise Hostels, Nawalgarh Road</h3>
                 <p>A boys and girls hostel for NEET and JEE students. Their website shows the hostel wings, rooms, mess, photo galleries and location, and takes room enquiries on WhatsApp.</p>
+                <Link href="/work/sunrise-hostels">Read how we built it →</Link>
                 <a href="https://sunrisehostels.org/" target="_blank" rel="noopener noreferrer">Visit sunrisehostels.org →</a>
               </div>
             </article>
