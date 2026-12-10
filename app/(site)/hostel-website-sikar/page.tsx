@@ -31,7 +31,7 @@ export default function HostelWebsitePage() {
         ['Google Maps listing', 'We set up or fix your Google Business Profile so you show up in nearby searches.'],
         ['Hostel software (optional)', 'Fees, rooms, reminders and reports, like the system we built for Madhuvan Hostels.'],
       ]}
-      priceNote="Simple hostel websites start from ₹2,999+. Google listing setup starts from ₹999+. You get one fixed price after a short chat."
+      priceNote="Small fixes start from ₹999. Free preview first, and you pay only after it's done."
       faqs={[
         ['Which hostels have you worked with?', 'Sunrise Hostels (website) and Madhuvan Hostels (hostel management software), both in Sikar.'],
         ['Do I pay anything before the preview?', 'No. We build a preview first. You pay a deposit only after you have seen and approved it.'],
