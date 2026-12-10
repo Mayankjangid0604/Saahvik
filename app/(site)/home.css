@@ -193,3 +193,15 @@
 
 .sv-wa { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
 .sv-trust__link { color: var(--gold-deep); font-size: 0.9rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* starter offers */
+.sv-offers { padding: 80px 0; }
+.sv-offers__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+@media (max-width: 800px) { .sv-offers__grid { grid-template-columns: 1fr; } }
+.sv-offer { position: relative; display: flex; flex-direction: column; gap: 14px; background: #fffdf8; border: 1px solid var(--line-navy); border-radius: 14px; padding: 28px; }
+.sv-offer--main { border: 2px solid var(--navy); box-shadow: var(--shadow-card); }
+.sv-offer__tag { position: absolute; top: -12px; left: 24px; background: var(--navy); color: var(--ivory); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+.sv-offer h3 { font-size: 1.45rem; }
+.sv-offer__price { font-family: var(--font-display); font-size: 2rem; font-weight: 600; font-variant-numeric: lining-nums; line-height: 1.1; }
+.sv-offer__price small { font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; color: #6f6a58; }
+.sv-offer .sv-btn { margin-top: auto; align-self: flex-start; }

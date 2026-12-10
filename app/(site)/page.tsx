@@ -16,7 +16,7 @@ const SERVICES = [
 
 const STEPS = [
   ['Tell us what you need', 'A short call or WhatsApp chat about your business and customers.'],
-  ['We build a preview', 'Within 7 days you get a working preview link, or a free Google listing tune-up.'],
+  ['We build a preview', 'Within 7 days you get a working preview link to open on your phone.'],
   ['Check and suggest changes', 'Open it on your phone, show your family or staff, ask for edits.'],
   ['Approve, then pay', 'Pay a deposit only if you like it. It becomes fully yours after the final payment.'],
 ] as const;
@@ -79,6 +79,42 @@ export default function HomePage() {
           <div><b>Local to Sikar</b><span>Meet in person or work online</span></div>
           <div><b>No advance payment</b><span>Pay only after you approve</span></div>
           <div><b>Talk to the founder</b><span>Direct contact, no call centre</span></div>
+        </div>
+      </section>
+
+      {/* ---------- Starter offers ---------- */}
+      <section className="sv-offers" id="offers">
+        <div className="container">
+          <div className="sv-head">
+            <span className="sv-kicker">Start small</span>
+            <h2 className="sv-h2">Two simple ways to begin</h2>
+            <p className="sv-lede">Most local customers search on Google Maps before they call. Start with your listing, then add a website when you are ready.</p>
+          </div>
+          <div className="sv-offers__grid">
+            <article className="sv-offer sv-offer--main">
+              <span className="sv-offer__tag">Most popular</span>
+              <h3>Google Maps Fix</h3>
+              <p className="sv-offer__price">₹999 <small>· pay after it&apos;s done</small></p>
+              <ul className="sv-ticks">
+                <li>Right business category and description</li>
+                <li>Services, hours, phone and location checked</li>
+                <li>Photos added so the listing looks active</li>
+                <li>A review link you can send to customers</li>
+              </ul>
+              <a className="sv-btn sv-btn--primary" href={whatsappLink('Hi Saahvik, I want the ₹999 Google Maps Fix for my business.')} target="_blank" rel="noopener noreferrer">Get the Google Maps Fix</a>
+            </article>
+            <article className="sv-offer">
+              <h3>Google listing + one-page website</h3>
+              <p className="sv-offer__price">₹3,999 <small>· free preview first</small></p>
+              <ul className="sv-ticks">
+                <li>Everything in the Google Maps Fix</li>
+                <li>A one-page website with call, WhatsApp and map buttons</li>
+                <li>See the preview before paying anything</li>
+                <li>40% when you approve, the rest at launch</li>
+              </ul>
+              <a className="sv-btn sv-btn--ghost" href={whatsappLink('Hi Saahvik, I want the Google listing + one-page website for ₹3,999.')} target="_blank" rel="noopener noreferrer">Ask about this</a>
+            </article>
+          </div>
         </div>
       </section>
 
