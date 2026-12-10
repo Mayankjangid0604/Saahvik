@@ -115,7 +115,7 @@ export default function NichePage(p: NichePageProps) {
             <a className="sv-btn sv-btn--accent" href={whatsappLink(p.waMessage)} target="_blank" rel="noopener noreferrer">
               Chat on WhatsApp
             </a>
-            <Link className="sv-btn sv-btn--ghost" href="/#pricing">See all prices</Link>
+            <Link className="sv-btn sv-btn--ghost" href="/#offers">See how to start</Link>
           </div>
         </div>
       </section>

@@ -21,7 +21,7 @@ export default function SiteFooter() {
             <h4>Explore</h4>
             <ul>
               <li><Link href="/#services">Services</Link></li>
-              <li><Link href="/#pricing">Pricing</Link></li>
+              <li><Link href="/#offers">Start Small</Link></li>
               <li><Link href="/#work">Our Work</Link></li>
               <li><Link href="/hostel-website-sikar">Hostel &amp; PG websites</Link></li>
               <li><Link href="/coaching-website-sikar">Coaching websites</Link></li>

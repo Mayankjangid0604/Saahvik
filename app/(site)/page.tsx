@@ -1,17 +1,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
-import PriceTable from '@/components/home/PriceTable';
 import { site, whatsappLink } from '@/lib/site';
 import './home.css';
 
 const SERVICES = [
-  ['Google Maps listing', 'Set up or fix your Google Business Profile with photos, services, hours and the right category, so people nearby find and call you.', '₹999'],
-  ['Websites', 'Simple, fast websites that work well on phones, with call, WhatsApp and map buttons on every page.', '₹2,999'],
-  ['Booking & WhatsApp automation', 'Online booking, enquiry forms and automatic WhatsApp or email replies, so no customer gets missed.', '₹9,999'],
-  ['Mobile apps', 'Android and iPhone apps for bookings, orders, students or members.', '₹24,999'],
-  ['Custom software & ERP', 'Billing, fees, stock, staff and reports, made for the way your business works.', '₹19,999'],
-  ['Hostel & PG software', 'Rooms, students, fees, reminders and salary in one place. Already used at a hostel in Sikar.', '₹19,999'],
+  ['Google Maps listing', 'Set up or fix your Google Business Profile with photos, services, hours and the right category, so people nearby find and call you.'],
+  ['Websites', 'Simple, fast websites that work well on phones, with call, WhatsApp and map buttons on every page.'],
+  ['Booking & WhatsApp automation', 'Online booking, enquiry forms and automatic WhatsApp or email replies, so no customer gets missed.'],
+  ['Mobile apps', 'Android and iPhone apps for bookings, orders, students or members.'],
+  ['Custom software & ERP', 'Billing, fees, stock, staff and reports, made for the way your business works.'],
+  ['Hostel & PG software', 'Rooms, students, fees, reminders and salary in one place. Already used at a hostel in Sikar.'],
 ] as const;
 
 const STEPS = [
@@ -23,7 +22,7 @@ const STEPS = [
 
 const FAQS = [
   ['Do I really pay nothing upfront?', 'Yes. We build a preview first. You pay a deposit only after you have seen it and approved it.'],
-  ['Why is the price a range?', 'A 2-page website and a 10-page website with booking are very different jobs. After a short chat we give you one fixed price, before we start.'],
+  ['How much will it cost?', 'It depends on what you need. A 2-page website and a 10-page website with booking are very different jobs. After a short chat we give you one clear price before we start, and you pay only after you have seen the work.'],
   ['Who owns the website?', 'You do. After the final payment, the website and its content are fully yours.'],
   ['How long does it take?', 'A preview is ready within 7 days. A simple website usually goes live within two weeks of approval. Apps and software take longer, and we give you a timeline first.'],
   ['Can you meet in person?', 'Yes, if you are in or near Sikar. Otherwise we work over WhatsApp, phone and video call.'],
@@ -94,27 +93,28 @@ export default function HomePage() {
             <article className="sv-offer sv-offer--main">
               <span className="sv-offer__tag">Most popular</span>
               <h3>Google Maps Fix</h3>
-              <p className="sv-offer__price">₹999 <small>· pay after it&apos;s done</small></p>
+              <p className="sv-offer__note">Pay only after it&apos;s done</p>
               <ul className="sv-ticks">
                 <li>Right business category and description</li>
                 <li>Services, hours, phone and location checked</li>
                 <li>Photos added so the listing looks active</li>
                 <li>A review link you can send to customers</li>
               </ul>
-              <a className="sv-btn sv-btn--primary" href={whatsappLink('Hi Saahvik, I want the ₹999 Google Maps Fix for my business.')} target="_blank" rel="noopener noreferrer">Get the Google Maps Fix</a>
+              <a className="sv-btn sv-btn--primary" href={whatsappLink('Hi Saahvik, I want the Google Maps Fix for my business.')} target="_blank" rel="noopener noreferrer">Get the Google Maps Fix</a>
             </article>
             <article className="sv-offer">
               <h3>Google listing + one-page website</h3>
-              <p className="sv-offer__price">₹3,999 <small>· free preview first</small></p>
+              <p className="sv-offer__note">Free preview first</p>
               <ul className="sv-ticks">
                 <li>Everything in the Google Maps Fix</li>
                 <li>A one-page website with call, WhatsApp and map buttons</li>
                 <li>See the preview before paying anything</li>
-                <li>40% when you approve, the rest at launch</li>
+                <li>Pay in two parts: on approval and at launch</li>
               </ul>
-              <a className="sv-btn sv-btn--ghost" href={whatsappLink('Hi Saahvik, I want the Google listing + one-page website for ₹3,999.')} target="_blank" rel="noopener noreferrer">Ask about this</a>
+              <a className="sv-btn sv-btn--ghost" href={whatsappLink('Hi Saahvik, I want the Google listing + one-page website.')} target="_blank" rel="noopener noreferrer">Ask about this</a>
             </article>
           </div>
+          <p className="sv-reassure">Small fixes start from ₹999. Free preview first, and you pay only after it&apos;s done.</p>
         </div>
       </section>
 
@@ -127,29 +127,15 @@ export default function HomePage() {
             <p className="sv-lede">Many clients start with a Google listing or a simple website and grow from there.</p>
           </div>
           <div className="sv-grid3">
-            {SERVICES.map(([title, text, from], i) => (
+            {SERVICES.map(([title, text], i) => (
               <Reveal key={title} delay={i * 60}>
                 <article className="sv-card">
                   <h3>{title}</h3>
                   <p>{text}</p>
-                  <p className="sv-card__from">Starts from {from}</p>
                 </article>
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ---------- Pricing ---------- */}
-      <section className="section sv-tint" id="pricing">
-        <div className="container">
-          <div className="sv-head">
-            <span className="sv-kicker">Pricing</span>
-            <h2 className="sv-h2">Rough price estimates</h2>
-            <p className="sv-lede">These are ranges, not fixed prices. Your exact price depends on pages and features, and we tell you the final amount before any work starts.</p>
-          </div>
-          <PriceTable />
-          <p className="sv-note-small">Domain and hosting are charged at actual cost. No hidden charges.</p>
         </div>
       </section>
 

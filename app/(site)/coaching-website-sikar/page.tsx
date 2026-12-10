@@ -31,7 +31,7 @@ export default function CoachingWebsitePage() {
         ['Google Maps listing', 'We set up or fix your Google Business Profile so nearby students find you.'],
         ['Student software (optional)', 'Fees, attendance and reminders in one place, built for how you work.'],
       ]}
-      priceNote="Simple coaching websites start from ₹2,999+. Business websites with admissions and notices start from ₹7,999+. You get one fixed price after a short chat."
+      priceNote="Small fixes start from ₹999. Free preview first, and you pay only after it's done."
       faqs={[
         ['Do I pay anything before the preview?', 'No. We build a preview first. You pay a deposit only after you have seen and approved it.'],
         ['Can my staff add notices and results?', 'Yes. We can add a simple admin panel so your staff can update the website.'],

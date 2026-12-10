@@ -205,3 +205,5 @@
 .sv-offer__price { font-family: var(--font-display); font-size: 2rem; font-weight: 600; font-variant-numeric: lining-nums; line-height: 1.1; }
 .sv-offer__price small { font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; color: #6f6a58; }
 .sv-offer .sv-btn { margin-top: auto; align-self: flex-start; }
+.sv-offer__note { font-weight: 600; color: var(--gold-deep); letter-spacing: 0.02em; }
+.sv-reassure { margin-top: 24px; text-align: center; font-family: var(--font-display); font-size: 1.15rem; font-variant-numeric: lining-nums; }
