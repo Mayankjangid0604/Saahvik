@@ -245,7 +245,8 @@ export default function HomePage() {
             </div>
           </div>
           <ul className="sv-contact__list">
-            <li><small>Phone &amp; WhatsApp</small><a href={tel}>{site.phoneDisplay}</a></li>
+            <li><small>WhatsApp (business)</small><a href={whatsappLink('Hi Saahvik, I want to know more about your services.')} target="_blank" rel="noopener noreferrer">{site.whatsappDisplay}</a></li>
+            <li><small>Call (Mayank)</small><a href={tel}>{site.phoneDisplay}</a></li>
             <li><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li><small>Google Business Profile</small><a href={site.googleProfile} target="_blank" rel="noopener noreferrer">SAAHVIK Digital Solutions ↗</a></li>
             <li><small>Hours</small><span>{site.hours}</span></li>

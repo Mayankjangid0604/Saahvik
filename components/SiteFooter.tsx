@@ -36,7 +36,10 @@ export default function SiteFooter() {
                 {site.founder} — {site.founderTitle}
               </li>
               <li>
-                <a href={`tel:${site.phoneDisplay.replace(/\s/g, '')}`}>{site.phoneDisplay}</a>
+                Call: <a href={`tel:${site.phoneDisplay.replace(/\s/g, '')}`}>{site.phoneDisplay}</a>
+              </li>
+              <li>
+                WhatsApp: <a href={whatsappLink('Hi Saahvik! I would like to know more about your services.')} target="_blank" rel="noopener noreferrer">{site.whatsappDisplay}</a>
               </li>
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>

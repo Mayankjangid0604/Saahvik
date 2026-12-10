@@ -57,7 +57,7 @@ const localBusiness = {
   name: 'SAAHVIK Digital Solutions',
   url: 'https://saahvik.com',
   description: site.description,
-  telephone: site.phoneDisplay.replace(/\s/g, ''),
+  telephone: [site.whatsappDisplay.replace(/\s/g, ''), site.phoneDisplay.replace(/\s/g, '')],
   email: site.email,
   founder: { '@type': 'Person', name: site.founder },
   address: { '@type': 'PostalAddress', addressLocality: 'Sikar', addressRegion: 'Rajasthan', addressCountry: 'IN' },
