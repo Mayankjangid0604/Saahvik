@@ -47,20 +47,8 @@
 .sv-btn--ghost { border-color: color-mix(in srgb, currentColor 40%, transparent); background: transparent; color: inherit; }
 .sv-btn--accent { background: var(--gold); color: var(--navy); }
 
-/* hero (aurora) */
-.sv-hero { position: relative; overflow: hidden; padding: 80px 0 72px; }
-.sv-hero::before {
-  content: ''; position: absolute; inset: -20%;
-  background:
-    radial-gradient(40% 50% at 20% 30%, color-mix(in srgb, var(--navy) 30%, transparent), transparent 70%),
-    radial-gradient(35% 45% at 80% 20%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 70%),
-    radial-gradient(45% 50% at 60% 90%, color-mix(in srgb, var(--navy) 18%, transparent), transparent 70%);
-  filter: blur(30px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sv-hero::before { animation: sv-aurora 16s ease-in-out infinite alternate; }
-}
-@keyframes sv-aurora { from { transform: translate(0, 0) scale(1); } to { transform: translate(3%, -2%) scale(1.06); } }
+/* hero: flat ivory, no moving blur (avoid the generic "AI site" look) */
+.sv-hero { position: relative; overflow: hidden; padding: 80px 0 72px; border-bottom: 1px solid var(--line-gold); }
 .sv-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
 @media (max-width: 900px) { .sv-hero__grid { grid-template-columns: 1fr; gap: 40px; } }
 .sv-hero__title { font-size: clamp(2.2rem, 4.6vw, 3.5rem); margin-bottom: 18px; }
