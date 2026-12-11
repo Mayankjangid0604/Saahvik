@@ -1,3 +1,5 @@
 Indian demo sites for saahvik.com: wedding website (2 looks) at /wedding and a Sikar cafe with a table QR menu at /cafe.
 Edit WEDDING / LOOKS / CAFE in build.py, then `pip install qrcode && python3 build.py`. Output goes to public/demos/wedding and public/demos/cafe.
 Phone numbers (+91 90000 0000x) are fake demo numbers: replace them with the client's own before handover.
+Restaurant menu at /restaurant: the menu is read in the browser from a Google Sheet (first tab, shared "anyone with the link can view") with the columns in public/demos/restaurant/menu-template.csv. For a client: copy the template into their own Google Sheet, share it view-only by link, put its id in RESTAURANT['sheet_id'] (or MENU_SHEET_ID), rebuild. If the sheet can't be read, the built-in MENU_ROWS are shown. Demo sheet: saahvik2026 Drive "Spice Haveli menu (Saahvik restaurant demo)".
+Design rule (Strategy, 11 Dec): no default "AI site" look. No purple/indigo gradients, glassy cards or stock AI fonts; use the client's own colours and real photos.

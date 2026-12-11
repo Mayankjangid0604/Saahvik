@@ -18,6 +18,9 @@ const nextConfig = {
       { source: '/demos/wedding', destination: '/demos/wedding/index.html', permanent: false },
       { source: '/cafe', destination: '/demos/cafe/index.html', permanent: false },
       { source: '/demos/cafe', destination: '/demos/cafe/index.html', permanent: false },
+      // Restaurant digital menu demo; the menu is read live from a Google Sheet.
+      { source: '/restaurant', destination: '/demos/restaurant/index.html', permanent: false },
+      { source: '/demos/restaurant', destination: '/demos/restaurant/index.html', permanent: false },
       { source: '/favicon.ico', destination: '/icon.svg', permanent: true },
     ];
   },
