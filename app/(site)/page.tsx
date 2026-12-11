@@ -15,6 +15,15 @@ const SERVICES = [
   ['Cafe menu & table QR ordering', 'Customers scan the QR code on their table, see your menu with photos, and send their order to your WhatsApp with the table number.', '/cafe'],
 ] as const satisfies readonly (readonly [string, string] | readonly [string, string, string])[];
 
+const DEMOS = [
+  ['Wedding website', 'Invite page with the event schedule, venue maps, photos and RSVP on WhatsApp. Two looks: Rajasthani and modern.', '/wedding'],
+  ['Cafe QR menu', 'Customers scan the QR on their table, see the menu and send the order to your WhatsApp. Printable table cards included.', '/cafe'],
+  ['Restaurant digital menu', 'A phone-friendly menu that the owner updates from a simple Google Sheet, with no app to learn.', '/restaurant'],
+  ['Shop, salon & cafe websites', 'Three small-business websites: a cafe, a beauty salon and a clothing boutique.', '/tbilisi'],
+  ['Saahvik HOME hostel software', 'Rooms, residents, fees, staff and reports for hostels and PGs. Try the free month.', 'https://app.saahvik.com'],
+  ['Sunrise Hostels, Sikar', 'A real client website we built. See what we made and why.', '/work/sunrise-hostels'],
+] as const;
+
 const STEPS = [
   ['Tell us what you need', 'A short call or WhatsApp chat about your business and customers.'],
   ['We build a preview', 'Within 7 days you get a working preview link to open on your phone.'],
@@ -138,6 +147,28 @@ export default function HomePage() {
                     <a className="sv-card__from" href={demo} target="_blank" rel="noopener noreferrer">See a sample ↗</a>
                   )}
                 </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Demos ---------- */}
+      <section className="section sv-tint" id="demos">
+        <div className="container">
+          <div className="sv-head">
+            <span className="sv-kicker">Demos</span>
+            <h2 className="sv-h2">Open a sample on your phone</h2>
+            <p className="sv-lede">These are working samples. Yours is made with your own name, photos and details.</p>
+          </div>
+          <div className="sv-grid3">
+            {DEMOS.map(([title, text, href], i) => (
+              <Reveal key={title} delay={i * 60}>
+                <a className="sv-card sv-demo" href={href} target="_blank" rel="noopener noreferrer">
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <span className="sv-card__from">Open demo ↗</span>
+                </a>
               </Reveal>
             ))}
           </div>
