@@ -11,7 +11,9 @@ const SERVICES = [
   ['Mobile apps', 'Android and iPhone apps for bookings, orders, students or members.'],
   ['Custom software & ERP', 'Billing, fees, stock, staff and reports, made for the way your business works.'],
   ['Hostel & PG software', 'Rooms, students, fees, reminders and salary in one place. Already used at a hostel in Sikar.'],
-] as const;
+  ['Wedding websites', 'An invite page with the event schedule, venue maps, photos and RSVP on WhatsApp. Ready in 1 day.', '/wedding'],
+  ['Cafe menu & table QR ordering', 'Customers scan the QR code on their table, see your menu with photos, and send their order to your WhatsApp with the table number.', '/cafe'],
+] as const satisfies readonly (readonly [string, string] | readonly [string, string, string])[];
 
 const STEPS = [
   ['Tell us what you need', 'A short call or WhatsApp chat about your business and customers.'],
@@ -127,11 +129,14 @@ export default function HomePage() {
             <p className="sv-lede">Many clients start with a Google listing or a simple website and grow from there.</p>
           </div>
           <div className="sv-grid3">
-            {SERVICES.map(([title, text], i) => (
+            {SERVICES.map(([title, text, demo]: readonly string[], i) => (
               <Reveal key={title} delay={i * 60}>
                 <article className="sv-card">
                   <h3>{title}</h3>
                   <p>{text}</p>
+                  {demo && (
+                    <a className="sv-card__from" href={demo} target="_blank" rel="noopener noreferrer">See a sample ↗</a>
+                  )}
                 </article>
               </Reveal>
             ))}
