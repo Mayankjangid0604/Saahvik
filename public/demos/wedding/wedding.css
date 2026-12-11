@@ -1,0 +1,98 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body),'Mukta',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+html[lang=hi] body{font-family:'Mukta',var(--body),sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1040px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--display),'Tiro Devanagari Hindi',serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(2rem,5vw,2.8rem);text-align:center;margin-bottom:.3em;color:var(--accent)}
+.sub{text-align:center;opacity:.75;max-width:52ch;margin:0 auto 36px}
+section{padding:72px 0}
+.top{position:sticky;top:0;z-index:20;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.brand{font-family:var(--display),serif;font-size:1.3rem;text-decoration:none;color:var(--accent)}
+.top nav{display:flex;gap:20px;font-size:.92rem}.top nav a{text-decoration:none;opacity:.8}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;color:inherit;padding:5px 11px;font:inherit;font-size:.82rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+@media(max-width:760px){.top nav{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;color:#fff;isolation:isolate;padding:80px 0}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--veil)}
+.hero .frame{padding:42px 28px 36px;max-width:620px;margin:0 auto}
+.hero .pre{letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;opacity:.9}
+.hero h1{font-size:clamp(3rem,11vw,6rem);margin:.15em 0}
+.hero h1 .amp{display:block;font-size:.45em;opacity:.85;margin:.1em 0}
+.hero .date{font-size:1.15rem;letter-spacing:.06em}
+.count{display:flex;justify-content:center;gap:10px;margin:26px 0 28px}
+.count div{min-width:66px;padding:10px 6px;border:1px solid rgba(255,255,255,.45);border-radius:10px;background:rgba(0,0,0,.18)}
+.count b{display:block;font-size:1.6rem;font-family:var(--display),serif;font-weight:400;line-height:1.1}
+.count span{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;font-weight:600;text-decoration:none;font-size:.98rem;border:0;cursor:pointer;font-family:inherit}
+.btn.wa{background:#1f9d55;color:#fff}.btn .ic{width:18px;height:18px}
+.btn.solid{background:var(--accent);color:var(--bg)}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.story img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.story p{margin-bottom:1em}
+.story h2{text-align:left}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;position:relative}
+.ev .when{font-size:.85rem;color:var(--accent);font-weight:600;letter-spacing:.04em}
+.ev h3{font-size:1.7rem;margin:.15em 0 .3em}
+.ev p{font-size:.95rem;opacity:.85}
+.ev .dress{font-size:.85rem;margin-top:10px;opacity:.75}
+.ev a.dir{display:inline-block;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--accent)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:10px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) / 2)}
+.gallery img:nth-child(1){grid-row:span 2}
+.gallery img:nth-child(4){grid-column:span 2}
+@media(max-width:700px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gallery img:nth-child(4){grid-column:span 1}}
+
+/* rsvp */
+.rsvp{max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;display:grid;gap:14px}
+.rsvp label{font-size:.9rem;font-weight:600;display:grid;gap:6px}
+.rsvp input,.rsvp select,.rsvp textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rsvp fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+.rsvp fieldset legend{font-size:.9rem;font-weight:600;margin-bottom:6px}
+.rsvp fieldset label{font-weight:400;display:flex;gap:6px;align-items:center}
+.rsvp .btn{justify-content:center}
+
+/* family */
+.family{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:760px;margin:0 auto}
+.family div{text-align:center;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.family b{display:block;font-size:1.05rem}.family a{color:var(--accent);font-weight:600;text-decoration:none}
+footer{padding:28px 0;text-align:center;font-size:.85rem;opacity:.75;border-top:1px solid var(--line)}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.float .ic{width:28px;height:28px}
+
+/* ---- Look 1: traditional Rajasthani ---- */
+.raj{--radius:14px}
+.raj .hero .frame{border:2px solid rgba(240,196,110,.85);border-radius:200px 200px 14px 14px;background:rgba(80,10,20,.35);box-shadow:0 0 0 8px rgba(240,196,110,.18)}
+.raj .border{height:14px;background:
+  radial-gradient(circle at 7px 7px,var(--gold) 3px,transparent 3.5px) 0 0/28px 14px,
+  linear-gradient(var(--accent),var(--accent))}
+.raj h2::after{content:"";display:block;width:120px;height:12px;margin:10px auto 0;background:
+  radial-gradient(circle,var(--gold) 3px,transparent 3.5px) center/20px 12px repeat-x}
+.raj .ev{border-top:4px solid var(--gold)}
+.raj .ev::after{content:"❁";position:absolute;right:18px;top:16px;color:var(--gold);font-size:1.3rem}
+.raj .alt{background:var(--soft)}
+
+/* ---- Look 2: modern ---- */
+.mod{--radius:4px}
+.mod .hero .frame{border-top:1px solid rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.6);padding:34px 10px}
+.mod .hero .pre{letter-spacing:.35em}
+.mod h2{letter-spacing:.02em}
+.mod .ev{background:transparent;border:0;border-left:1px solid var(--accent);border-radius:0;padding:6px 0 6px 20px}
+.mod .alt{background:var(--soft)}
+.mod .border{display:none}
+.count b,.ev .when{font-variant-numeric:lining-nums}
