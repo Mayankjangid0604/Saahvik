@@ -13,6 +13,11 @@ const nextConfig = {
       // Holiday website demos for Tbilisi (static files in public/demos/tbilisi).
       { source: '/demos/tbilisi', destination: '/demos/tbilisi/index.html', permanent: false },
       { source: '/tbilisi', destination: '/demos/tbilisi/index.html', permanent: false },
+      // Wedding website demo (2 looks) and Sikar cafe QR-menu demo (static files in public/demos).
+      { source: '/wedding', destination: '/demos/wedding/index.html', permanent: false },
+      { source: '/demos/wedding', destination: '/demos/wedding/index.html', permanent: false },
+      { source: '/cafe', destination: '/demos/cafe/index.html', permanent: false },
+      { source: '/demos/cafe', destination: '/demos/cafe/index.html', permanent: false },
       { source: '/favicon.ico', destination: '/icon.svg', permanent: true },
     ];
   },
