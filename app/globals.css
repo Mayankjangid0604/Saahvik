@@ -413,3 +413,9 @@ h1, h2, h3, h4 {
   .site-header__wordmark { font-size: 1.05rem; letter-spacing: 0.2em; }
   .site-nav__cta { padding: 9px 14px; font-size: 0.75rem; }
 }
+
+/* Small phones: the menu already has Contact Us, so hide the header pill. */
+.site-nav__cta { white-space: nowrap; }
+@media (max-width: 520px) {
+  .site-nav__cta { display: none; }
+}
