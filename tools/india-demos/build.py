@@ -300,6 +300,115 @@ def table_cards(C, n=8):
 <div class=cards>{cards}</div></body></html>"""
 
 
+# ---------------------------------------------------------------- restaurant
+# The live menu comes from the owner's Google Sheet (shared "anyone with the link
+# can view"); MENU_ROWS is the built-in copy shown if the sheet cannot be read.
+MENU_COLS = ['Category', 'Category Hindi', 'Dish', 'Dish Hindi', 'Description', 'Description Hindi', 'Price', 'Veg', 'Photo', 'Tag', 'Available']
+MENU_ROWS = [
+    ['Starters', 'स्टार्टर', 'Paneer tikka', 'पनीर टिक्का', 'Tandoor-grilled paneer, peppers and onion', 'तंदूर में सिका पनीर, शिमला मिर्च और प्याज़', 240, 'veg', '1781332146569-9c5093bc2ca5', 'Chef special', 'yes'],
+    ['Starters', 'स्टार्टर', 'Samosa (2)', 'समोसा (2)', 'With mint and tamarind chutney', 'पुदीना और इमली की चटनी के साथ', 40, 'veg', '1601050690597-df0568f70950', '', 'yes'],
+    ['Starters', 'स्टार्टर', 'Chicken tikka', 'चिकन टिक्का', 'Charcoal-grilled, smoky and spicy', 'कोयले पर सिका, तीखा और धुएँदार', 290, 'non-veg', '1555939594-58d7cb561ad1', '', 'yes'],
+    ['Main course', 'मुख्य भोजन', 'Dal makhani', 'दाल मखनी', 'Slow-cooked overnight with butter and cream', 'रात भर धीमी आँच पर, मक्खन और मलाई के साथ', 220, 'veg', '1585937421612-70a008356fbe', 'Bestseller', 'yes'],
+    ['Main course', 'मुख्य भोजन', 'Palak paneer', 'पालक पनीर', 'Fresh spinach, soft paneer cubes', 'ताज़ा पालक और नरम पनीर', 230, 'veg', '1767114915936-745dd372f1d8', '', 'yes'],
+    ['Main course', 'मुख्य भोजन', 'Butter chicken', 'बटर चिकन', 'Creamy tomato gravy, mild', 'मलाईदार टमाटर ग्रेवी, हल्का तीखा', 320, 'non-veg', '1772730064951-89b427965dbc', '', 'yes'],
+    ['Main course', 'मुख्य भोजन', 'Rajasthani thali', 'राजस्थानी थाली', 'Dal, baati, churma, gatte, kadhi, 2 rotis, rice', 'दाल, बाटी, चूरमा, गट्टे, कढ़ी, 2 रोटी, चावल', 280, 'veg', '1767114915989-c6ab3c8fc42e', 'Sikar favourite', 'yes'],
+    ['South Indian', 'दक्षिण भारतीय', 'Masala dosa', 'मसाला डोसा', 'Crispy dosa, potato masala, sambar, 3 chutneys', 'कुरकुरा डोसा, आलू मसाला, सांभर, 3 चटनी', 150, 'veg', '1668236543090-82eba5ee5976', '', 'yes'],
+    ['South Indian', 'दक्षिण भारतीय', 'South Indian meal', 'साउथ इंडियन थाली', 'Served on a banana leaf', 'केले के पत्ते पर परोसी जाती है', 220, 'veg', '1625398407796-82650a8c135f', '', 'yes'],
+    ['Breads and rice', 'रोटी और चावल', 'Butter naan', 'बटर नान', 'From the tandoor', 'तंदूर से', 50, 'veg', '', '', 'yes'],
+    ['Breads and rice', 'रोटी और चावल', 'Jeera rice', 'जीरा राइस', 'Basmati with cumin', 'जीरे वाला बासमती चावल', 140, 'veg', '', '', 'yes'],
+    ['Breads and rice', 'रोटी और चावल', 'Egg fried rice', 'एग फ्राइड राइस', 'With spring onion', 'हरे प्याज़ के साथ', 170, 'egg', '', '', 'yes'],
+]
+RESTAURANT = dict(
+    name='Spice Haveli', name_hi='स्पाइस हवेली', kind='Family restaurant · Sikar', kind_hi='फ़ैमिली रेस्टोरेंट · सीकर',
+    wa='919000000004', phone='+91 90000 00004',
+    title='Rajasthani thali, tandoor and dosa under one roof', title_hi='राजस्थानी थाली, तंदूर और डोसा, एक ही छत के नीचे',
+    lead='Scan the QR on your table, see every dish with its photo and order on WhatsApp.',
+    lead_hi='टेबल का QR स्कैन करें, हर डिश फ़ोटो के साथ देखें और WhatsApp पर ऑर्डर करें।',
+    hero='1728910156510-77488f19b152',
+    sheet_id=os.environ.get('MENU_SHEET_ID', '1HA6NxzA185-pyE-ptOVZyr4GuB0o_H4Ye9B2Mn9BD68'),
+    hours='Every day 11:00 AM – 11:00 PM', hours_hi='रोज़ सुबह 11 से रात 11 बजे तक',
+    address='Jaipur Road, near Jat Bazar, Sikar', address_hi='जयपुर रोड, जाट बाज़ार के पास, सीकर',
+    map='Jaipur Road, Sikar, Rajasthan', url='https://saahvik.com/restaurant',
+)
+
+
+def restaurant_page(R):
+    import json
+    rows = [dict(zip([c.lower() for c in MENU_COLS], [str(v) for v in r])) for r in MENU_ROWS]
+    cfg = json.dumps({'sheetId': R['sheet_id'], 'sheetName': '', 'fallback': rows}, ensure_ascii=False)
+    wa_plain = f"https://wa.me/{R['wa']}?text={urllib.parse.quote('Hello! I want to order.')}"
+    mapq = urllib.parse.quote(R['map'])
+    sheet_link = f"https://docs.google.com/spreadsheets/d/{R['sheet_id']}/edit" if R['sheet_id'] else '#'
+    return f"""<!doctype html>
+<html lang=en data-default-lang=hi>
+<head>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>{e(R['name'])} · {e(R['kind'])}</title>
+<meta name=description content="{e(R['lead'])}">
+<link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;600&family=Mukta:wght@400;600&display=swap">
+<link rel=stylesheet href=cafe.css>
+<script>window.MENU_CONFIG = {cfg};</script>
+<script src=site.js></script>
+<script src=restaurant.js></script>
+</head>
+<body>
+<header class=top><div class=wrap>
+ <a class=brand href=#top data-hi="{e(R['name_hi'])}">{e(R['name'])}</a>
+ <nav><a href=#menu data-hi="मेन्यू">Menu</a><a href=#visit data-hi="पता">Find us</a></nav>
+ {LANG}
+</div></header>
+<div class=table-note hidden><span data-hi="आप टेबल नंबर">You are at table</span> <span class=table-no></span> · <span data-hi="नीचे से ऑर्डर करें">order below</span></div>
+<section class=hero id=top>
+ <img src="{U.format(R['hero'], 1800)}" alt="">
+ <div class=wrap>
+  <p style="opacity:.85;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase" data-hi="{e(R['kind_hi'])}">{e(R['kind'])}</p>
+  <h1 data-hi="{e(R['title_hi'])}">{e(R['title'])}</h1>
+  <p data-hi="{e(R['lead_hi'])}">{e(R['lead'])}</p>
+  <div class=btns><a class="btn wa" href=#menu>{ICON}<span data-hi="मेन्यू देखें और ऑर्डर करें">See menu and order</span></a>
+  <a class="btn ghost" href="tel:{R['phone'].replace(' ', '')}" data-hi="कॉल करें">Call us</a></div>
+ </div>
+</section>
+<section id=menu style="padding-top:36px"><div class=wrap data-cart data-wa="{R['wa']}">
+ <h2 data-hi="मेन्यू">Menu</h2>
+ <label class=vegtoggle><input type=checkbox id=veg-only> <i class="mk veg"></i> <span data-hi="सिर्फ़ शाकाहारी">Veg only</span></label>
+ <nav class=chips id=chips></nav>
+ <div id=menu-list></div>
+ <p id=menu-source></p>
+</div></section>
+<section style="padding-top:0"><div class=wrap>
+ <div class=howto>
+  <h3 style="font-size:1.5rem;color:#8a3b12" data-hi="मेन्यू बदलना आपके हाथ में">You change the menu yourself</h3>
+  <p data-hi="पूरा मेन्यू एक Google Sheet से आता है। दाम बदलें, नई डिश जोड़ें या किसी डिश को 'Available' में 'no' लिखकर छिपाएं। वेबसाइट अपने-आप बदल जाती है।">The whole menu comes from a Google Sheet on your phone. Change a price, add a dish, or type "no" under Available to hide one. The website updates by itself, no developer needed.</p>
+  <ol><li data-hi="Veg कॉलम में veg, non-veg या egg लिखें।">Write veg, non-veg or egg in the Veg column for the green or red mark.</li>
+  <li data-hi="Photo कॉलम में डिश की फ़ोटो का लिंक डालें।">Paste a photo link in the Photo column to show the dish picture.</li>
+  <li data-hi="हर टेबल पर अलग QR लगाएं, ऑर्डर टेबल नंबर के साथ आएगा।">Stick a QR on each table. Orders arrive on WhatsApp with the table number.</li></ol>
+  <p style="margin-top:12px"><a href="{sheet_link}" target=_blank rel=noopener style="color:#8a3b12;font-weight:600" data-hi="डेमो मेन्यू शीट देखें →">See the demo menu sheet →</a> &nbsp; <a href="table-qr.html" style="color:#8a3b12;font-weight:600" data-hi="टेबल QR कार्ड →">Table QR cards →</a></p>
+ </div>
+</div></section>
+<section id=visit style="background:#f3e6d3"><div class="wrap visit">
+ <div><h2 data-hi="हमें यहाँ पाएं">Find us</h2>
+  <dl><dt data-hi="पता">Address</dt><dd data-hi="{e(R['address_hi'])}">{e(R['address'])}</dd>
+  <dt data-hi="समय">Hours</dt><dd data-hi="{e(R['hours_hi'])}">{e(R['hours'])}</dd>
+  <dt data-hi="फ़ोन">Phone</dt><dd><a href="tel:{R['phone'].replace(' ', '')}">{R['phone']}</a></dd></dl>
+  <a class="btn wa" href="{e(wa_plain)}">{ICON}<span data-hi="WhatsApp पर ऑर्डर करें">Order on WhatsApp</span></a></div>
+ <iframe title="Map" loading=lazy src="https://maps.google.com/maps?q={mapq}&z=15&output=embed"></iframe>
+</div></section>
+<footer><div class=wrap><span>© 2026 {e(R['name'])}</span><span>Demo website by <a href="https://saahvik.com">Saahvik</a></span></div></footer>
+<div class=cartbar hidden><div class=wrap><span class=count></span><a class="btn wa" href=#>{ICON}<span data-hi="WhatsApp पर ऑर्डर भेजें">Send order on WhatsApp</span></a></div></div>
+<a class=float href="{e(wa_plain)}" aria-label="WhatsApp">{ICON}</a>
+</body></html>"""
+
+
+def menu_csv():
+    import csv
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(MENU_COLS)
+    w.writerows(MENU_ROWS)
+    return buf.getvalue()
+
+
 if __name__ == '__main__':
     wd = os.path.join(PUBLIC, 'wedding')
     os.makedirs(wd, exist_ok=True)
@@ -313,7 +422,12 @@ if __name__ == '__main__':
     os.makedirs(cd, exist_ok=True)
     open(os.path.join(cd, 'index.html'), 'w').write(cafe_page(CAFE))
     open(os.path.join(cd, 'table-qr.html'), 'w').write(table_cards(CAFE))
-    for d, files in ((wd, ('wedding.css', 'site.js', 'wa.svg')), (cd, ('cafe.css', 'site.js', 'wa.svg'))):
+    rd = os.path.join(PUBLIC, 'restaurant')
+    os.makedirs(rd, exist_ok=True)
+    open(os.path.join(rd, 'index.html'), 'w').write(restaurant_page(RESTAURANT))
+    open(os.path.join(rd, 'table-qr.html'), 'w').write(table_cards(dict(RESTAURANT, name_hi=RESTAURANT['name_hi'])))
+    open(os.path.join(rd, 'menu-template.csv'), 'w').write(menu_csv())
+    for d, files in ((wd, ('wedding.css', 'site.js', 'wa.svg')), (cd, ('cafe.css', 'site.js', 'wa.svg')), (rd, ('cafe.css', 'site.js', 'restaurant.js', 'wa.svg'))):
         for f in files:
             shutil.copy(os.path.join(HERE, f), d)
-    print('built', sorted(os.listdir(wd)), sorted(os.listdir(cd)))
+    print('built', sorted(os.listdir(wd)), sorted(os.listdir(cd)), sorted(os.listdir(rd)))

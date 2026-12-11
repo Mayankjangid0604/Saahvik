@@ -1,0 +1,13 @@
+Category,Category Hindi,Dish,Dish Hindi,Description,Description Hindi,Price,Veg,Photo,Tag,Available
+Starters,स्टार्टर,Paneer tikka,पनीर टिक्का,"Tandoor-grilled paneer, peppers and onion","तंदूर में सिका पनीर, शिमला मिर्च और प्याज़",240,veg,1781332146569-9c5093bc2ca5,Chef special,yes
+Starters,स्टार्टर,Samosa (2),समोसा (2),With mint and tamarind chutney,पुदीना और इमली की चटनी के साथ,40,veg,1601050690597-df0568f70950,,yes
+Starters,स्टार्टर,Chicken tikka,चिकन टिक्का,"Charcoal-grilled, smoky and spicy","कोयले पर सिका, तीखा और धुएँदार",290,non-veg,1555939594-58d7cb561ad1,,yes
+Main course,मुख्य भोजन,Dal makhani,दाल मखनी,Slow-cooked overnight with butter and cream,"रात भर धीमी आँच पर, मक्खन और मलाई के साथ",220,veg,1585937421612-70a008356fbe,Bestseller,yes
+Main course,मुख्य भोजन,Palak paneer,पालक पनीर,"Fresh spinach, soft paneer cubes",ताज़ा पालक और नरम पनीर,230,veg,1767114915936-745dd372f1d8,,yes
+Main course,मुख्य भोजन,Butter chicken,बटर चिकन,"Creamy tomato gravy, mild","मलाईदार टमाटर ग्रेवी, हल्का तीखा",320,non-veg,1772730064951-89b427965dbc,,yes
+Main course,मुख्य भोजन,Rajasthani thali,राजस्थानी थाली,"Dal, baati, churma, gatte, kadhi, 2 rotis, rice","दाल, बाटी, चूरमा, गट्टे, कढ़ी, 2 रोटी, चावल",280,veg,1767114915989-c6ab3c8fc42e,Sikar favourite,yes
+South Indian,दक्षिण भारतीय,Masala dosa,मसाला डोसा,"Crispy dosa, potato masala, sambar, 3 chutneys","कुरकुरा डोसा, आलू मसाला, सांभर, 3 चटनी",150,veg,1668236543090-82eba5ee5976,,yes
+South Indian,दक्षिण भारतीय,South Indian meal,साउथ इंडियन थाली,Served on a banana leaf,केले के पत्ते पर परोसी जाती है,220,veg,1625398407796-82650a8c135f,,yes
+Breads and rice,रोटी और चावल,Butter naan,बटर नान,From the tandoor,तंदूर से,50,veg,,,yes
+Breads and rice,रोटी और चावल,Jeera rice,जीरा राइस,Basmati with cumin,जीरे वाला बासमती चावल,140,veg,,,yes
+Breads and rice,रोटी और चावल,Egg fried rice,एग फ्राइड राइस,With spring onion,हरे प्याज़ के साथ,170,egg,,,yes

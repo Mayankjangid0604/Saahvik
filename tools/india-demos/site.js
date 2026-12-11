@@ -14,6 +14,7 @@
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
     try { localStorage.setItem('demo-lang', l); } catch (e) {}
     window.__lang = l;
+    window.__applyLang = applyLang;
     document.dispatchEvent(new Event('langchange'));
   }
   var hi = function () { return window.__lang === 'hi'; };
@@ -49,6 +50,9 @@
     function render() {
       var n = 0, total = 0;
       Object.keys(items).forEach(function (k) { n += items[k].q; total += items[k].q * items[k].p; });
+      Object.keys(items).forEach(function (k) { if (!document.querySelector('.qty[data-k="' + k + '"]')) delete items[k]; });
+      n = 0; total = 0;
+      Object.keys(items).forEach(function (k) { n += items[k].q; total += items[k].q * items[k].p; });
       document.querySelectorAll('.qty').forEach(function (q) { var it = items[q.dataset.k]; q.textContent = it ? it.q : 0; q.parentNode.classList.toggle('has', !!(it && it.q)); });
       bar.hidden = n === 0;
       bar.querySelector('.count').textContent = n + (hi() ? ' आइटम' : n === 1 ? ' item' : ' items') + ' · ₹' + total;
@@ -70,6 +74,8 @@
       location.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(lines.join('\n'));
     });
     document.addEventListener('langchange', render);
+    // Pages that draw their menu later (restaurant sheet) fire 'menuchange'.
+    document.addEventListener('menuchange', render);
     render();
   }
 
