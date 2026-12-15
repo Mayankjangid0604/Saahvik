@@ -42,6 +42,16 @@ const FAQS = [
 
 const tel = `tel:${site.phoneDisplay.replace(/\s/g, '')}`;
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+
 export default function HomePage() {
   return (
     <>
@@ -51,7 +61,7 @@ export default function HomePage() {
           <div>
             <span className="sv-kicker">Websites · Apps · Software · Sikar</span>
             <h1 className="sv-hero__title">
-              Websites and apps for local businesses, <em>built before you pay</em>.
+              Websites and apps for local businesses in Sikar, <em>built before you pay</em>.
             </h1>
             <p className="sv-hero__sub">
               We make websites, mobile apps and simple business software, and set up
@@ -253,6 +263,10 @@ export default function HomePage() {
       {/* ---------- FAQ ---------- */}
       <section className="section sv-tint" id="faq">
         <div className="container sv-narrow">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          />
           <div className="sv-head">
             <span className="sv-kicker">FAQ</span>
             <h2 className="sv-h2">Questions people ask</h2>
