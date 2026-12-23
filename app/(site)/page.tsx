@@ -293,7 +293,7 @@ export default function HomePage() {
 
       {/* ---------- Contact ---------- */}
       <section className="section sv-contact" id="contact">
-        <Jali id="jali-contact" hole="rgba(201, 169, 110, 0.16)" light="rgba(245, 240, 232, 0.05)" />
+        <Jali id="jali-contact" hole="rgba(201, 169, 110, 0.055)" light="rgba(245, 240, 232, 0.025)" />
         <div className="container sv-contact__grid">
           <div>
             <span className="sv-kicker">Contact</span>
