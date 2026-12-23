@@ -164,6 +164,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Demos ---------- */}
+
+      <div className="sv-divider" aria-hidden="true"><span /></div>
       <section className="section sv-tint" id="demos">
         <div className="container">
           <div className="sv-head">
@@ -186,6 +188,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Trial ---------- */}
+
+      <div className="sv-divider" aria-hidden="true"><span /></div>
       <section className="section" id="trial">
         <div className="container">
           <div className="sv-head">
@@ -206,6 +210,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Work ---------- */}
+
+      <div className="sv-divider" aria-hidden="true"><span /></div>
       <section className="section sv-tint" id="work">
         <div className="container">
           <div className="sv-head">
@@ -248,6 +254,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------- About ---------- */}
+
+      <div className="sv-divider" aria-hidden="true"><span /></div>
       <section className="section" id="about">
         <div className="container sv-about">
           <div className="sv-avatar" aria-hidden="true">MJ</div>
@@ -261,6 +269,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------- FAQ ---------- */}
+
+      <div className="sv-divider" aria-hidden="true"><span /></div>
       <section className="section sv-tint" id="faq">
         <div className="container sv-narrow">
           <script
