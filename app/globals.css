@@ -40,6 +40,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Fine paper-grain texture over the whole site, so flat ivory panels read as
+   a crafted surface rather than a flat screen. Fixed + very low opacity. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
 a {
   color: inherit;
   text-decoration: none;
