@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
+import Jali from '@/components/brand/Jali';
 import { site, whatsappLink } from '@/lib/site';
 import './home.css';
 
@@ -291,7 +292,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Contact ---------- */}
-      <section className="section sv-contact pat-sparkle" id="contact">
+      <section className="section sv-contact" id="contact">
+        <Jali id="jali-contact" hole="rgba(201, 169, 110, 0.16)" light="rgba(245, 240, 232, 0.05)" />
         <div className="container sv-contact__grid">
           <div>
             <span className="sv-kicker">Contact</span>

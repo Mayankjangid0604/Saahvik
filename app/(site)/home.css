@@ -163,13 +163,12 @@
 
 /* contact (navy band like Sunrise's contact) */
 .sv-contact {
+  position: relative;
+  overflow: hidden;
   color: var(--ivory);
   background-color: var(--navy);
-  background-image:
-    radial-gradient(color-mix(in srgb, var(--gold) 55%, transparent) 1px, transparent 1.5px),
-    linear-gradient(135deg, var(--navy), color-mix(in srgb, var(--navy) 70%, var(--gold)));
-  background-size: 90px 90px, 100% 100%;
 }
+.sv-contact .container { position: relative; z-index: 1; }
 .sv-contact .sv-kicker { color: var(--ivory); opacity: 0.8; }
 .sv-contact .sv-lede { color: color-mix(in srgb, var(--ivory) 80%, transparent); }
 .sv-contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
