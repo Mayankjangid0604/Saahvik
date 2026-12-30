@@ -21,7 +21,7 @@ const DEMOS = [
   ['Cafe QR menu', 'Customers scan the QR on their table, see the menu and send the order to your WhatsApp. Printable table cards included.', '/cafe'],
   ['Restaurant digital menu', 'A phone-friendly menu that the owner updates from a simple Google Sheet, with no app to learn.', '/restaurant'],
   ['Shop, salon & cafe websites', 'Three small-business websites: a cafe, a beauty salon and a clothing boutique.', '/tbilisi'],
-  ['Saahvik HOME hostel software', 'Rooms, residents, fees, staff and reports for hostels and PGs. Try the free month.', 'https://app.saahvik.com'],
+  ['Saahvik HOME hostel software', 'Rooms, residents, fees, staff and reports for hostels and PGs. Try the live demo.', 'https://app.saahvik.com'],
   ['Sunrise Hostels, Sikar', 'A real client website we built. See what we made and why.', '/work/sunrise-hostels'],
 ] as const;
 
