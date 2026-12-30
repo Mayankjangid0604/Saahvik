@@ -248,8 +248,8 @@ export default function HomePage() {
             </article>
           </div>
           <div className="sv-soon">
-            <p><b>Coming soon: Saahvik Hostel Management Software.</b> Based on what we built for hostels in Sikar, for any hostel or PG owner.</p>
-            <a className="sv-btn sv-btn--ghost" href={whatsappLink('Hi Saahvik, please tell me when the hostel software is ready.')} target="_blank" rel="noopener noreferrer">Get notified</a>
+            <p><b>Now live: Saahvik HOME, our hostel management software.</b> Based on what we built for hostels in Sikar, for any hostel or PG owner.</p>
+            <a className="sv-btn sv-btn--ghost" href="https://app.saahvik.com/try" target="_blank" rel="noopener noreferrer">Try the live demo</a>
           </div>
         </div>
       </section>
